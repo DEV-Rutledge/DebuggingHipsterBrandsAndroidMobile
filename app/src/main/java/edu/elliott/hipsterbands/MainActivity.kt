@@ -1,34 +1,40 @@
 package edu.elliott.hipsterbands
 
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
+import android.widget.EditText
 import android.widget.TextView
-
-/*
-This app will ask the user for his/her name and will then calculate a value based on the input.
-In this case, the app will produce a hipster band name.
-The band name is calculated by finding values in set arrays based on the FIRST letter of the user's first name and the THIRD letter of the user's last name.
- */
+import androidx.appcompat.app.AppCompatActivity
 
 class MainActivity : AppCompatActivity() {
+
+    private lateinit var submitButton: Button
+    private lateinit var firstNameText: EditText
+    private lateinit var lastNameText: EditText
+    private lateinit var bandNameText: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
         // Wire up widgets
-        // FIXME: Change to use View Bindings instead of findViewById
         submitButton = findViewById(R.id.submit_button)
-        firstNameText = findViewById(R.id.first_name_label)
-        lastNameText = findViewById(R.id.last_name_label)
+        firstNameText = findViewById(R.id.first_name_edit_text)
+        lastNameText = findViewById(R.id.last_name_edit_text)
         bandNameText = findViewById(R.id.band_name_text_view)
 
-        // Set onClickListenersfor button
-        submitButton.setOnClickListener { view: View ->
-            val bandName: BandName = BandName(firstNameText.value, lastNameText.value)
-            bandNameText.set(bandName.name)
+        // Set onClickListener for button
+        submitButton.setOnClickListener {
+            val firstName = firstNameText.text.toString()
+            val lastName = lastNameText.text.toString()
+
+            if (firstName.isNotEmpty() && lastName.isNotEmpty()) {
+                val bandName = BandName(firstName, lastName)
+                bandNameText.text = bandName.name
+            } else {
+                bandNameText.text = "Please enter your first and last name."
+            }
         }
     }
-
 }
